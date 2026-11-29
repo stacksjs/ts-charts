@@ -221,6 +221,23 @@ test('renders ordered timeline data in both orientations with accessible metadat
   expect(timelineChart({ sections: [] })).toBeUndefined()
 })
 
+test('colors flowchart links and markers and outlines labels using the surface color', () => {
+  const svg = flowchartDiagram({
+    idPrefix: 'painted-flow',
+    direction: 'right',
+    nodes: [{ id: 'source' }, { id: 'target' }],
+    edges: [{ from: 'source', to: 'target', label: 'Read <record>' }],
+    edgeColor: '#3478de',
+    edgeLabelColor: '#244a7b',
+    edgeLabelBackground: '#f7faff',
+  })
+  expect(svg).toContain('fill="#3478de" class="diagram-arrow"')
+  expect(svg).toContain('stroke="#3478de" stroke-width="1.5" class="diagram-edge')
+  expect(svg).toContain('stroke="#f7faff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"')
+  expect(svg).toContain('fill="#244a7b"')
+  expect(svg).toContain('Read &lt;record&gt;')
+})
+
 test('groups flowchart steps and draws separate paths for parallel and returning connections', () => {
   const svg = flowchartDiagram({
     idPrefix: 'review',

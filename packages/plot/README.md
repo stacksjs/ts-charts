@@ -74,6 +74,8 @@ Spaces label positions at least `gap` apart within `top`..`bottom`, keeping each
 
 ## Flowcharts, timelines, and user journeys
 
+Flowcharts use a layered layout with curved links by default. Set `routing: 'orthogonal'` for elbow connections, and use `edgeColor`, `edgeLabelColor`, and `edgeLabelBackground` to coordinate links and labels with the surrounding page. See the [flowchart showcase](https://ts-charts.stacksjs.com/showcase) for rendered examples.
+
 `flowchartDiagram`, `timelineChart`, and `journeyChart` accept structured data
 and return SVG for the browser or server. Import them from `@ts-charts/plot`
 or from `ts-charts/diagrams` when using the monorepo entry point.

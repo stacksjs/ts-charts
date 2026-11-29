@@ -36,10 +36,10 @@ export function diagramSvg(label: string, width: number, height: number, body: s
   return `<svg xmlns="http://www.w3.org/2000/svg" class="slide-diagram" font-family="${escapeHtml(diagramFontFamily(fontFamily))}" font-size="14" fill="currentColor" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(label)}">${body}</svg>`
 }
 
-export function arrows(marker: string): string {
+export function arrows(marker: string, paint = 'currentColor'): string {
   return `<defs>
-    <marker id="${marker}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="currentColor" class="diagram-arrow" d="M0 0L8 4L0 8Z"/></marker>
-    <marker id="${marker}-circle" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><circle fill="currentColor" class="diagram-arrow" cx="4" cy="4" r="2.8"/></marker>
-    <marker id="${marker}-cross" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path stroke="currentColor" class="diagram-cross" d="M1 1L7 7M7 1L1 7"/></marker>
+    <marker id="${marker}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="${paint}" class="diagram-arrow" d="M0 0L8 4L0 8Z"/></marker>
+    <marker id="${marker}-circle" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><circle fill="${paint}" class="diagram-arrow" cx="4" cy="4" r="2.8"/></marker>
+    <marker id="${marker}-cross" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path stroke="${paint}" class="diagram-cross" d="M1 1L7 7M7 1L1 7"/></marker>
   </defs>`
 }

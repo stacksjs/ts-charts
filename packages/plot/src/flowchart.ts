@@ -42,6 +42,17 @@ export interface FlowchartDiagramOptions extends ChartLabels {
   kind?: 'flowchart' | 'state'
   direction?: 'down' | 'up' | 'right' | 'left'
   routing?: 'curved' | 'orthogonal'
+  /** Paint shared by connectors and their arrowheads. */
+  edgeColor?: string
+  /** Surface-colored outline that keeps edge labels readable over connectors. */
+  edgeLabelBackground?: string
+  edgeLabelColor?: string
+}
+
+interface EdgePaint {
+  stroke: string
+  label: string
+  halo?: string
 }
 
 function nodePaint(style?: FlowchartStyle): string {
@@ -80,15 +91,18 @@ function nodeOutline(shape: FlowchartShape | undefined, x: number, y: number, w:
   }
 }
 
-function drawEdge(edge: FlowchartEdge, marker: string, path: string, labelX: number, labelY: number): string {
+function drawEdge(edge: FlowchartEdge, marker: string, path: string, labelX: number, labelY: number, paint: EdgePaint): string {
   const tip = (side: 'start' | 'end', value: FlowchartMarker) => {
     if (value === 'arrow') return ` marker-${side}="url(#${marker})"`
     if (value === 'circle' || value === 'cross') return ` marker-${side}="url(#${marker}-${value})"`
     return ''
   }
   const style = edge.style === 'thick' || edge.style === 'dotted' ? edge.style : 'normal'
-  const caption = edge.label ? svgTextLines(wrappedLabel(edge.label, 17), labelX, labelY, 'diagram-edge-label') : ''
-  return `<path fill="none" stroke="currentColor" stroke-width="${style === 'thick' ? 3.2 : 1.5}" class="diagram-edge diagram-edge-${style}"${style === 'dotted' ? ' stroke-dasharray="5 4"' : ''} d="${path}"${tip('start', edge.start ?? 'none')}${tip('end', edge.end ?? 'arrow')}/>${caption}`
+  const label = edge.label ? svgTextLines(wrappedLabel(edge.label, 17), labelX, labelY, 'diagram-edge-label', 'middle', paint.label) : ''
+  const caption = label && paint.halo
+    ? `<g stroke="${paint.halo}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${label}</g>`
+    : label
+  return `<path fill="none" stroke="${paint.stroke}" stroke-width="${style === 'thick' ? 3.2 : 1.5}" class="diagram-edge diagram-edge-${style}"${style === 'dotted' ? ' stroke-dasharray="5 4"' : ''} d="${path}"${tip('start', edge.start ?? 'none')}${tip('end', edge.end ?? 'arrow')}/>${caption}`
 }
 
 export function flowchartDiagram(chart: FlowchartDiagramOptions): string | undefined {
@@ -117,6 +131,11 @@ export function flowchartDiagram(chart: FlowchartDiagramOptions): string | undef
     edges: directed.map(edge => ({ source: edge.from, target: edge.to })),
   }, { direction: chart.direction, padding, layerGap: 95, nodeGap: 40 })
   const id = chartPrefix(chart.idPrefix)
+  const edgePaint = {
+    stroke: safeColor(chart.edgeColor) ?? 'currentColor',
+    label: safeColor(chart.edgeLabelColor) ?? 'currentColor',
+    halo: safeColor(chart.edgeLabelBackground),
+  }
   const offset = chart.title ? 37 : 0
   const positions = new Map(result.nodes.map(node => [node.id, node]))
   const clusters = groups.sort((a, b) => a.depth - b.depth).map((group) => {
@@ -155,7 +174,7 @@ export function flowchartDiagram(chart: FlowchartDiagramOptions): string | undef
     const before = points[middle]
     const after = points[points.length % 2 ? middle : middle + 1]
     return drawEdge(directed[index], id, edgePath(points, { direction: chart.direction, curve: chart.routing === 'orthogonal' ? 'orthogonal' : undefined }),
-      (before.x + after.x) / 2 + 9, (before.y + after.y) / 2 - 12)
+      (before.x + after.x) / 2 + 9, (before.y + after.y) / 2 - 12, edgePaint)
   }).join('')
   const loopIndex = new Map<string, number>()
   const loops = loopEdges.map((edge) => {
@@ -167,7 +186,7 @@ export function flowchartDiagram(chart: FlowchartDiagramOptions): string | undef
     const top = y - 18 - index * 10
     const bow = right + 25 + index * 10
     const curve = `M ${right} ${y + height / 2} C ${bow} ${y + height / 2} ${bow} ${top} ${center} ${top} Q ${center - 5} ${top} ${center} ${y}`
-    return drawEdge(edge, id, curve, center, top - 4)
+    return drawEdge(edge, id, curve, center, top - 4, edgePaint)
   }).join('')
   const boxes = result.nodes.map(({ id: nodeId, x, y, width, height }) => {
     const { shape, style } = nodes.get(nodeId)!
@@ -176,6 +195,6 @@ export function flowchartDiagram(chart: FlowchartDiagramOptions): string | undef
     return `<g class="diagram-node" data-node-id="${escapeHtml(nodeId)}"${paint ? ` style="${paint}"` : ''}>${nodeOutline(shape, x, y, width, height, style)}${text}</g>`
   }).join('')
   const kind = chart.kind === 'state' ? 'state' : 'flowchart'
-  const markup = `${arrows(id)}<g data-diagram-kind="${kind}" transform="translate(0 ${offset})">${clusters}${links}${loops}${boxes}</g>`
+  const markup = `${arrows(id, edgePaint.stroke)}<g data-diagram-kind="${kind}" transform="translate(0 ${offset})">${clusters}${links}${loops}${boxes}</g>`
   return chronologySvg(chart, id, kind === 'state' ? 'State diagram' : 'Flowchart', result.width, result.height + offset, markup)
 }
