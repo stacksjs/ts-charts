@@ -1,6 +1,6 @@
 {
   "name": "@ts-charts/plot",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "type": "module",
   "sideEffects": false,
   "description": "High-level SVG charts and diagrams for the server or browser.",

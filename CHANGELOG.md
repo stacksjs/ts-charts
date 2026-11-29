@@ -1,3 +1,89 @@
+[Compare changes](https://github.com/stacksjs/ts-charts/compare/v0.2.8...v0.2.9)
+
+## 🚀 Features
+
+- showcase styled flowchart connectors ([7dd28e9](https://github.com/stacksjs/ts-charts/commit/7dd28e9)) _(by Chris Breuer <chris@stacksjs.com>)_
+- expose hierarchy from the ts-charts source package ([69bcead](https://github.com/stacksjs/ts-charts/commit/69bcead)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: support custom chronology diagram fonts ([3d8d0ce](https://github.com/stacksjs/ts-charts/commit/3d8d0ce)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: schedule Gantt charts in the local calendar ([c6a1b7f](https://github.com/stacksjs/ts-charts/commit/c6a1b7f)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: lay out readable Gantt axes ([416eb6f](https://github.com/stacksjs/ts-charts/commit/416eb6f)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: support Gantt today marker stroke patterns ([d23c3df](https://github.com/stacksjs/ts-charts/commit/d23c3df)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: render scoped GitGraph label gradients and shadows ([1552332](https://github.com/stacksjs/ts-charts/commit/1552332)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: support themed GitGraph symbols and branch lines ([1f1e981](https://github.com/stacksjs/ts-charts/commit/1f1e981)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: route GitGraph edges around commit dots ([c8ebf1e](https://github.com/stacksjs/ts-charts/commit/c8ebf1e)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: render shaped GitGraph tag labels ([0419cd7](https://github.com/stacksjs/ts-charts/commit/0419cd7)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: wrap Gantt labels and account for them in compact rows ([9f8748f](https://github.com/stacksjs/ts-charts/commit/9f8748f)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: lay out GitGraph tags as separate labels ([de3fd25](https://github.com/stacksjs/ts-charts/commit/de3fd25)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: fit complete GitGraph labels on demand ([8caf78f](https://github.com/stacksjs/ts-charts/commit/8caf78f)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: expose section and branch style indices ([2d843dd](https://github.com/stacksjs/ts-charts/commit/2d843dd)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: fit multiline GitGraph branch labels ([80b9bbc](https://github.com/stacksjs/ts-charts/commit/80b9bbc)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: render standalone quadrant charts ([20cb6c8](https://github.com/stacksjs/ts-charts/commit/20cb6c8)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: apply Gantt chart background colors ([bcd03f8](https://github.com/stacksjs/ts-charts/commit/bcd03f8)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: align task labels with Gantt bars and pad Git graphs ([b438796](https://github.com/stacksjs/ts-charts/commit/b438796)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: render weighted Sankey diagrams ([d27bc36](https://github.com/stacksjs/ts-charts/commit/d27bc36)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: render standalone XY bar and line charts ([f97a15d](https://github.com/stacksjs/ts-charts/commit/f97a15d)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: preserve GitGraph messages and commit symbols ([578d738](https://github.com/stacksjs/ts-charts/commit/578d738)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: style GitGraph surfaces and branch labels ([a89ed9c](https://github.com/stacksjs/ts-charts/commit/a89ed9c)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: theme Gantt states and label date markers ([da359b6](https://github.com/stacksjs/ts-charts/commit/da359b6)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: support Gantt and GitGraph theme settings ([f543755](https://github.com/stacksjs/ts-charts/commit/f543755)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: expose Gantt task callbacks ([fed95a8](https://github.com/stacksjs/ts-charts/commit/fed95a8)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: extend Gantt and GitGraph layout options ([106fa4f](https://github.com/stacksjs/ts-charts/commit/106fa4f)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: add first-party presentation diagrams ([c2470ba](https://github.com/stacksjs/ts-charts/commit/c2470ba)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: render structured Gantt schedules and Git histories ([677a532](https://github.com/stacksjs/ts-charts/commit/677a532)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: render flowcharts, timelines, and user journeys ([33df595](https://github.com/stacksjs/ts-charts/commit/33df595)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+
+## 🐛 Bug Fixes
+
+- **plot**: style actionable Gantt labels and markers consistently ([aeecb1a](https://github.com/stacksjs/ts-charts/commit/aeecb1a)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: separate GitGraph crossings and clear labels ([7fb7c96](https://github.com/stacksjs/ts-charts/commit/7fb7c96)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: preserve Unicode and namespaced Gantt task IDs ([8f52ad0](https://github.com/stacksjs/ts-charts/commit/8f52ad0)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: render functional CSS colors in diagram palettes ([b451a91](https://github.com/stacksjs/ts-charts/commit/b451a91)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: reserve space for multiline GitGraph titles ([ef3288b](https://github.com/stacksjs/ts-charts/commit/ef3288b)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: wrap Gantt headings within the chart ([35fd35d](https://github.com/stacksjs/ts-charts/commit/35fd35d)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: render distinct GitGraph cherry-pick symbol parts ([8bbec4a](https://github.com/stacksjs/ts-charts/commit/8bbec4a)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: preserve GitGraph label text and dense branch lanes ([15146ce](https://github.com/stacksjs/ts-charts/commit/15146ce)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: preserve local Gantt day boundaries across clock gaps ([36fdece](https://github.com/stacksjs/ts-charts/commit/36fdece)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: space GitGraph labels and tag stacks ([40ab1a6](https://github.com/stacksjs/ts-charts/commit/40ab1a6)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: honor large Gantt intervals and calendar precision ([3ea697f](https://github.com/stacksjs/ts-charts/commit/3ea697f)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: preserve dense Gantt ticks and reverse GitGraph labels ([432266a](https://github.com/stacksjs/ts-charts/commit/432266a)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: reserve authored GitGraph commit IDs ([26d7b30](https://github.com/stacksjs/ts-charts/commit/26d7b30)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: wrap full Gantt reference labels ([00f2d5d](https://github.com/stacksjs/ts-charts/commit/00f2d5d)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: account for numeric Gantt label widths ([959e321](https://github.com/stacksjs/ts-charts/commit/959e321)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: retain exclusion bands for multi-year Gantt charts ([b156faf](https://github.com/stacksjs/ts-charts/commit/b156faf)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: match formatted Gantt calendar entries ([9f2d5c6](https://github.com/stacksjs/ts-charts/commit/9f2d5c6)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: apply exclusions to adjustable Gantt endpoints ([96a0016](https://github.com/stacksjs/ts-charts/commit/96a0016)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: preserve Gantt markers and GitGraph revisions ([50a614e](https://github.com/stacksjs/ts-charts/commit/50a614e)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: recover Gantt references and hide empty pick tags ([7bc6aad](https://github.com/stacksjs/ts-charts/commit/7bc6aad)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: align Gantt clock durations and GitGraph labels ([8d4584a](https://github.com/stacksjs/ts-charts/commit/8d4584a)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: align Gantt ticks and describe GitGraph operations ([7ee3825](https://github.com/stacksjs/ts-charts/commit/7ee3825)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: parse partial and fractional Gantt dates ([3719c82](https://github.com/stacksjs/ts-charts/commit/3719c82)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: preserve excluded dates between Gantt bars ([efef4dd](https://github.com/stacksjs/ts-charts/commit/efef4dd)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **time-format**: resolve intervals in standalone installs ([bda70a9](https://github.com/stacksjs/ts-charts/commit/bda70a9)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: keep compact Gantt labels clear of other tasks ([5f07ca4](https://github.com/stacksjs/ts-charts/commit/5f07ca4)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: retain Gantt calendar and cherry-pick semantics ([621c0bd](https://github.com/stacksjs/ts-charts/commit/621c0bd)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: keep sequence labels clear of lifelines ([94611a7](https://github.com/stacksjs/ts-charts/commit/94611a7)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **shape**: resolve the path primitive from source distributions ([c2251b4](https://github.com/stacksjs/ts-charts/commit/c2251b4)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **plot**: curve flowchart edges along the layout axis ([665466d](https://github.com/stacksjs/ts-charts/commit/665466d)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+- **graph**: route orthogonal edges in both directions ([8d091f1](https://github.com/stacksjs/ts-charts/commit/8d091f1)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+
+## 🧪 Tests
+
+- **timer**: verify interval deadlines independently of runner jitter ([8c40b55](https://github.com/stacksjs/ts-charts/commit/8c40b55)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+
+## 🤖 Continuous Integration
+
+- name the Pantry publish token PANTRY_TOKEN ([90c2424](https://github.com/stacksjs/ts-charts/commit/90c2424)) _(by Chris <chrisbreuer93@gmail.com>)_
+- build chart packages before testing their exports ([3d09cf5](https://github.com/stacksjs/ts-charts/commit/3d09cf5)) _(by Chris Breuer <chrisbreuer93@gmail.com>)_
+
+## 🧹 Chores
+
+- release v0.2.9 ([adbec3d](https://github.com/stacksjs/ts-charts/commit/adbec3d)) _(by Chris Breuer <chris@stacksjs.com>)_
+
+## Contributors
+
+- _Chris <chrisbreuer93@gmail.com>_
+- _Chris Breuer <chris@stacksjs.com>_
+
 [Compare changes](https://github.com/stacksjs/ts-charts/compare/v0.2.7...v0.2.8)
 
 ## ✨ Features
