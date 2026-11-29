@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
 const docsRoot = resolve(projectRoot, 'docs')
 
-it('documentation links point to existing internal anchors', async () => {
+it('documentation links point to existing pages, anchors, and public assets', async () => {
   if (!await directoryExists(docsRoot)) return
 
   const anchors = new Map<string, string[]>()
@@ -27,6 +27,7 @@ it('documentation links point to existing internal anchors', async () => {
     const normalizedTarget = target.endsWith('.md') ? target : `${target}.md`
 
     if (anchors.get(normalizedTarget)?.includes(hash.slice(1))) continue
+    if (!hash && await Bun.file(resolve(docsRoot, 'public', `.${target}`)).exists()) continue
 
     errors.push(`- ${source} points to missing ${normalizedTarget}${hash}.`)
   }
