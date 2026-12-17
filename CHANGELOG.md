@@ -1,3 +1,22 @@
+[Compare changes](https://github.com/stacksjs/ts-charts/compare/v0.2.9...v0.3.0)
+
+## 🚀 Features
+
+- **plot**: add SSR telemetry sparkline, time-series, stacked bar, treemap, sankey flow, and histogram SVG renderers ([2795668](https://github.com/stacksjs/ts-charts/commit/2795668)) _(by Chris <chris@stacksjs.com>)_
+
+## 🧪 Tests
+
+- validate public documentation assets ([d0b8009](https://github.com/stacksjs/ts-charts/commit/d0b8009)) _(by Chris Breuer <chris@stacksjs.com>)_
+
+## 🧹 Chores
+
+- release v0.3.0 ([faf7848](https://github.com/stacksjs/ts-charts/commit/faf7848)) _(by Chris <chris@stacksjs.com>)_
+
+## Contributors
+
+- _Chris <chris@stacksjs.com>_
+- _Chris Breuer <chris@stacksjs.com>_
+
 [Compare changes](https://github.com/stacksjs/ts-charts/compare/v0.2.8...v0.2.9)
 
 ## 🚀 Features
