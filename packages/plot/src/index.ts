@@ -1,4 +1,5 @@
 export * from './diagrams.ts'
+export * from './telemetry.ts'
 
 import { scaleLinear } from '@ts-charts/scale'
 import { area, curveLinear, curveMonotoneX, curveStepAfter, line } from '@ts-charts/shape'
